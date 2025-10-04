@@ -1,14 +1,11 @@
 """
-Read card list and compute total value with prettier console output.
-Missing cards are shown at the bottom.
+MCP Server for Skyfall.
 """
 
-from service.card_wants import find_card_wants
-from service.printer import print_card_wants
-from service.wants import read_wants
+import asyncio
+
+from service.mcp_server import mcp_server_entry
 
 if __name__ == "__main__":
-
-    wants = read_wants("wants.txt")
-    card_wants = find_card_wants(wants)
-    print_card_wants(card_wants)
+    print("Skryfall MCP Server Running!")
+    asyncio.run(mcp_server_entry())
